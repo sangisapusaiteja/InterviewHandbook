@@ -292,6 +292,7 @@ interface GlobalTopicSearchProps {
   mobile?: boolean;
   searchIndex: TopicSearchItem[];
   shortcutEnabled?: boolean;
+  variant?: "hero" | "nav";
 }
 
 export function GlobalTopicSearch({
@@ -299,7 +300,9 @@ export function GlobalTopicSearch({
   mobile = false,
   searchIndex,
   shortcutEnabled = false,
+  variant = "hero",
 }: Readonly<GlobalTopicSearchProps>) {
+  const isNavVariant = variant === "nav";
   const pathname = usePathname();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -602,10 +605,16 @@ export function GlobalTopicSearch({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "flex items-center gap-2 rounded-xl border border-border/70 bg-background/80 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground",
-          mobile
-            ? "h-10 w-full px-3"
-            : "h-9 w-[180px] shrink-0 px-3 lg:w-[200px] xl:w-[240px]",
+          isNavVariant
+            ? "group flex items-center gap-2 rounded-xl border border-border/70 bg-card/60 text-sm text-muted-foreground shadow-sm backdrop-blur transition-colors duration-200 hover:border-primary/40 hover:bg-card hover:text-foreground"
+            : "flex items-center gap-2 rounded-xl border border-border/70 bg-background/80 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground",
+          isNavVariant
+            ? mobile
+              ? "h-10 w-full px-3.5"
+              : "h-9 w-[160px] shrink-0 px-3 lg:w-[180px] xl:w-[200px] 2xl:w-[240px]"
+            : mobile
+              ? "h-10 w-full px-3"
+              : "h-9 w-[180px] shrink-0 px-3 lg:w-[200px] xl:w-[240px]",
           className,
         )}
         aria-label="Search topics"
@@ -615,20 +624,33 @@ export function GlobalTopicSearch({
             : "Search topics"
         }
       >
-        <Search className="h-4 w-4 shrink-0" />
-        <span className="min-w-0 flex-1 truncate">
-          {mobile ? "Search topics..." : "Search topics and modules..."}
+        <Search
+          className={cn(
+            "h-4 w-4 shrink-0",
+            isNavVariant && "transition-colors group-hover:text-primary"
+          )}
+        />
+        <span className="min-w-0 flex-1 truncate text-left">
+          {isNavVariant || mobile
+            ? "Search topics..."
+            : "Search topics and modules..."}
         </span>
         {shortcutEnabled && !mobile ? (
-          <span className="hidden shrink-0 items-center gap-1 text-[10px] font-mono font-semibold text-foreground/80 md:inline-flex">
-            <kbd className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5">
+          isNavVariant ? (
+            <kbd className="pointer-events-none inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md border border-border/70 bg-background/70 px-1 text-[11px] font-semibold text-muted-foreground">
               /
             </kbd>
-            <span className="text-muted-foreground">or</span>
-            <kbd className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5">
-              Alt+K
-            </kbd>
-          </span>
+          ) : (
+            <span className="hidden shrink-0 items-center gap-1 text-[10px] font-mono font-semibold text-foreground/80 md:inline-flex">
+              <kbd className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5">
+                /
+              </kbd>
+              <span className="text-muted-foreground">or</span>
+              <kbd className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5">
+                Alt+K
+              </kbd>
+            </span>
+          )
         ) : null}
       </button>
 

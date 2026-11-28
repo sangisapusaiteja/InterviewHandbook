@@ -65,7 +65,7 @@ export function Navbar() {
   const navCategories = categories.filter((category) => category.available);
   const isAuthPage =
     pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
-  const showNavbarSearch = pathname !== "/" && !isAuthPage;
+  const showNavbarSearch = !isAuthPage;
 
   const prefetch = useCallback(
     (href: string) => {
@@ -91,9 +91,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-[70] w-full border-b bg-background">
       <div className="flex h-14 items-center px-4 md:px-6">
-        <Link href="/" className="mr-4 flex shrink-0 items-center gap-2">
+        <Link
+          href="/"
+          aria-label="Interview Handbook home"
+          className="mr-4 flex shrink-0 items-center gap-2"
+        >
           <BookOpen className="h-5 w-5 shrink-0 text-primary" />
-          <span className="truncate text-lg font-bold">Interview Handbook</span>
+          <span className="hidden truncate text-lg font-bold xl:inline">
+            Interview Handbook
+          </span>
         </Link>
 
         {isAuthPage ? (
@@ -107,7 +113,7 @@ export function Navbar() {
               <Link
                 href="/"
                 className={cn(
-                  "relative rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary/70 after:transition-transform after:duration-200",
+                  "relative rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary/70 after:transition-transform after:duration-200",
                   pathname === "/"
                     ? "text-primary after:scale-x-100"
                     : "text-muted-foreground hover:text-foreground hover:after:scale-x-100"
@@ -123,7 +129,7 @@ export function Navbar() {
                   <div key={group} className="relative group">
                     <button
                       className={cn(
-                        "relative rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:transition-transform after:duration-200",
+                        "relative rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:transition-transform after:duration-200",
                         groupActive
                           ? "text-primary after:scale-x-100 after:bg-primary/70"
                           : "text-muted-foreground hover:text-foreground after:scale-x-0 after:bg-primary/70 group-hover:after:scale-x-100"
@@ -176,47 +182,53 @@ export function Navbar() {
                   </div>
                 );
               })}
-              <a
-                href="https://codebattle.tejaverse.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  "relative flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span aria-hidden className="shine-sweep-layer" />
-                <span
-                  aria-hidden
-                  className="text-[10px] font-black leading-none text-emerald-400"
+              <div className="hidden items-center xl:flex">
+                <a
+                  href="https://codebattle.tejaverse.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "relative flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 text-muted-foreground hover:text-foreground"
+                  )}
                 >
-                  {"</>"}
+                  <span aria-hidden className="shine-sweep-layer" />
+                  <span
+                    aria-hidden
+                    className="text-[10px] font-black leading-none text-emerald-400"
+                  >
+                    {"</>"}
+                  </span>
+                  <span>
+                    <span className="text-foreground">Code</span>
+                    <span className="text-emerald-400">Battle</span>
+                  </span>
+                  <span className="absolute top-0 right-0 z-10 rounded-full bg-primary px-1.5 py-0.5 text-[6px] font-bold uppercase leading-none text-primary-foreground shadow-sm ring-2 ring-background">
+                    New
+                  </span>
+                </a>
+                <span
+                  className="relative flex cursor-not-allowed items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground/40"
+                  title="Coming soon"
+                >
+                  <FileSearch className="h-3.5 w-3.5" />
+                  Code Trace
+                  <span className="absolute top-0 right-0 z-10 rounded-full bg-muted px-1.5 py-0.5 text-[6px] font-bold uppercase leading-none text-muted-foreground">
+                    Soon
+                  </span>
                 </span>
-                <span>
-                  <span className="text-foreground">Code</span>
-                  <span className="text-emerald-400">Battle</span>
-                </span>
-                <span className="absolute top-0 right-0 z-10 rounded-full bg-primary px-1.5 py-0.5 text-[6px] font-bold uppercase leading-none text-primary-foreground shadow-sm ring-2 ring-background">
-                  New
-                </span>
-              </a>
-              <span
-                className="relative flex cursor-not-allowed items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground/40"
-                title="Coming soon"
-              >
-                <FileSearch className="h-3.5 w-3.5" />
-                Code Trace
-                <span className="absolute top-0 right-0 z-10 rounded-full bg-muted px-1.5 py-0.5 text-[6px] font-bold uppercase leading-none text-muted-foreground">
-                  Soon
-                </span>
-              </span>
+              </div>
             </div>
           </nav>
         )}
 
-        <div className="ml-auto flex items-center gap-2 pl-3">
+        <div className="relative z-20 ml-auto flex shrink-0 items-center gap-2 bg-background pl-3">
           {showNavbarSearch ? (
             <div className="hidden lg:block">
-              <GlobalTopicSearch searchIndex={searchIndex} shortcutEnabled />
+              <GlobalTopicSearch
+                searchIndex={searchIndex}
+                shortcutEnabled
+                variant="nav"
+              />
             </div>
           ) : null}
           {!isAuthPage ? <BugReport /> : null}
@@ -227,7 +239,7 @@ export function Navbar() {
 
       {showNavbarSearch ? (
         <div className="px-4 pb-3 md:px-6 lg:hidden">
-          <GlobalTopicSearch mobile searchIndex={searchIndex} />
+          <GlobalTopicSearch mobile searchIndex={searchIndex} variant="nav" />
         </div>
       ) : null}
     </header>
